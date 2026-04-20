@@ -1,0 +1,58 @@
+Go Network Traffic Analyzer & Anomaly Detector
+===============================================
+
+Project Overview
+----------------
+A command-line tool written in Go that captures live network traffic or reads PCAP files,
+tracks unidirectional network flows, and performs simple anomaly detection on traffic.
+
+Current State
+-------------
+- Completed and buildable on systems with libpcap development headers installed.
+- Supports live interface capture with `-i` and offline PCAP analysis with `-r`.
+- Supports optional BPF filtering with `-bpf`.
+- Tracks flow packet counts, byte counts, payload bytes, first-seen, and last-seen times.
+- Detects byte-rate spikes and z-score outliers.
+- Writes alerts to stdout and optionally appends JSON lines to a file.
+- Includes unit tests for flow tracking and anomaly detection.
+- Includes a GitHub Actions CI workflow.
+
+Known Limitations
+-----------------
+- IPv4 only.
+- Unidirectional flows only.
+- No automatic flow expiration or memory cleanup yet.
+- Detection is intentionally simple and threshold-based.
+- No sample PCAPs included yet.
+
+Build and Run
+-------------
+1. Install dependencies:
+   - Fedora: `sudo dnf install libpcap-devel`
+   - Debian/Ubuntu: `sudo apt-get install libpcap-dev`
+   - macOS: `brew install libpcap`
+2. Build:
+   - `go mod tidy`
+   - `go build -o go-netanalyzer ./cmd/netanalyzer`
+3. Run:
+   - Live capture: `sudo ./go-netanalyzer -i eth0`
+   - PCAP file: `./go-netanalyzer -r example.pcap`
+
+Important Files
+---------------
+- `cmd/netanalyzer/main.go`: CLI and packet processing loop
+- `internal/flow/flow.go`: flow tracking
+- `internal/detector/anomaly.go`: anomaly detection
+- `internal/flow/flow_test.go`: flow tests
+- `internal/detector/anomaly_test.go`: detector tests
+- `.github/workflows/ci.yml`: CI pipeline
+
+Suggested Next Improvements
+---------------------------
+1. Add IPv6 support.
+2. Add bidirectional flow aggregation.
+3. Add flow eviction for long-running captures.
+4. Add more detection rules such as port-scan heuristics.
+5. Add sample PCAPs and integration tests.
+
+Last updated: 2026-04-20T11:28:07-05:00

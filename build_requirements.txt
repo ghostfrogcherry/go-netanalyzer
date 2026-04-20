@@ -1,0 +1,20 @@
+To build the go-netanalyzer program, you need:
+
+1. Go 1.22 or later
+2. libpcap development headers (for the pcap package)
+
+On Debian/Ubuntu:
+    sudo apt-get install libpcap-dev
+
+On Fedora:
+    sudo dnf install libpcap-devel
+
+On macOS (using Homebrew):
+    brew install libpcap
+
+After installing the dependencies, run:
+    go mod tidy
+    go build -o go-netanalyzer ./cmd/netanalyzer
+
+Then run with sudo (required for packet capture):
+    sudo ./go-netanalyzer -i <interface>
