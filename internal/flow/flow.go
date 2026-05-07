@@ -93,3 +93,14 @@ type Summary struct {
 	TotalPackets uint64
 	TotalBytes   uint64
 }
+
+// GetAllFlows returns a copy of all flows in the map.
+func (fm *FlowMap) GetAllFlows() map[FlowKey]FlowStats {
+	fm.mu.RLock()
+	defer fm.mu.RUnlock()
+	flows := make(map[FlowKey]FlowStats, len(fm.flows))
+	for k, v := range fm.flows {
+		flows[k] = *v
+	}
+	return flows
+}

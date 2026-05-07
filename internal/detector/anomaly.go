@@ -32,6 +32,16 @@ type AnomalyDetector struct {
 	flowStats      map[flow.FlowKey]*flowStats
 }
 
+// ZScoreThresh returns the z-score threshold.
+func (ad *AnomalyDetector) ZScoreThresh() float64 {
+	return ad.zscoreThresh
+}
+
+// ByteRateThresh returns the byte rate threshold.
+func (ad *AnomalyDetector) ByteRateThresh() float64 {
+	return ad.byteRateThresh
+}
+
 type flowStats struct {
 	// For byte rate we need recent samples: we keep last N byte counts and timestamps.
 	packetTimes []time.Time
