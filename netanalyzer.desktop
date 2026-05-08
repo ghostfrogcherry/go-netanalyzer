@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Go NetAnalyzer
+Comment=Cyberpunk network traffic analyzer
+Exec=x-terminal-emulator -e "sudo /usr/local/bin/netanalyzer -i eth0"
+Icon=/usr/local/share/icons/netanalyzer.png
+Terminal=false
+Type=Application
+Categories=Network;Monitor;Security;
+Keywords=network;packet;capture;analyzer;
