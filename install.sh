@@ -17,7 +17,7 @@ if [ -f "$SCRIPT_DIR/netanalyzer.png" ]; then
     sudo cp "$SCRIPT_DIR/netanalyzer.png" /usr/local/share/icons/
 else
     echo "PNG icon not found, using SVG..."
-    sudo cp "$SCRIPT_DIR/icon.svg" /usr/local/share/icons/netanalyzer.svg"
+    sudo cp "$SCRIPT_DIR/icon.svg" /usr/local/share/icons/netanalyzer.svg
 fi
 
 echo "Installing desktop entry..."
