@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Go NetAnalyzer
 Comment=Cyberpunk network traffic analyzer
-Exec=x-terminal-emulator -e "sudo /usr/local/bin/netanalyzer -i eth0"
+Exec=/usr/local/bin/launch-netanalyzer
 Icon=/usr/local/share/icons/netanalyzer.png
 Terminal=false
 Type=Application
